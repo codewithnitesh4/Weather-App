@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Weather Monitoring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=4" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel hero-panel">
+        <p class="eyebrow">Live Weather Monitoring</p>
+        <h1>Track the sky in real time, wherever you are.</h1>
+        <p class="subtitle">
+          Search any city or use your current location to monitor temperature, wind,
+          humidity, and a quick forecast.
+        </p>
+
+        <div class="search-row">
+          <input
+            id="cityInput"
+            type="text"
+            placeholder="Search for any city"
+            autocomplete="off"
+          />
+          <button id="searchBtn" type="button">Search</button>
+          <button id="locateBtn" type="button" class="ghost-btn">Use my location</button>
+        </div>
+
+        <div id="statusMessage" class="status-pill" aria-live="polite">Ready to monitor.</div>
+      </section>
+
+      <section class="panel data-panel">
+        <div class="weather-card">
+          <div>
+            <p class="label">Current city</p>
+            <h2 id="cityName">--</h2>
+            <p id="weatherDesc" class="weather-desc">Waiting for data...</p>
+          </div>
+          <div class="temp-chip">
+            <span id="tempValue">--</span>
+            <small>°C</small>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-box">
+            <p>Feels like</p>
+            <strong id="feelsLike">--</strong>
+          </article>
+          <article class="stat-box">
+            <p>Humidity</p>
+            <strong id="humidity">--</strong>
+          </article>
+          <article class="stat-box">
+            <p>Wind</p>
+            <strong id="wind">--</strong>
+          </article>
+          <article class="stat-box">
+            <p>Precipitation</p>
+            <strong id="precip">--</strong>
+          </article>
+        </div>
+
+        <div class="forecast-card">
+          <div class="forecast-header">
+            <h3>7-day outlook</h3>
+            <span id="lastUpdated">Last update: --</span>
+          </div>
+          <ul id="forecastList" class="forecast-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js?v=4"></script>
+  </body>
+</html>
